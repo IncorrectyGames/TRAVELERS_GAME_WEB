@@ -1,21 +1,18 @@
 <!doctype html>
-<html lang="it">
+<html lang="es">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>TRAVELERS_GAME — punk sandbox código abierto</title>
-  <meta name="description" content="TRAVELERS_GAME: sandbox punk open source su nomadismo, occupazioni, TAZ, freeparty e manifestazioni. Videogioco-documentario in sviluppo." />
+  <title>TRAVELERS_GAME — punk sandbox open source</title>
+  <meta name="description" content="TRAVELERS_GAME: sandbox punk open source sobre nomadismo, ocupaciones, TAZ, free parties y manifestaciones. Videojuego-documental en desarrollo." />
   <style>
-    /* ------------------------------ */
-    /* PUNK THEME — NO EXTERNAL CSS   */
-    /* ------------------------------ */
     :root{
       --bg: #0b0b0b;
       --ink: #f4f4f4;
-      --acid: #8fff00;     /* neon green */
-      --hot: #ff3b3b;      /* hot red */
-      --vio: #a200ff;      /* purple */
-      --wire: #00e5ff;     /* cyan */
+      --acid: #8fff00;
+      --hot: #ff3b3b;
+      --vio: #a200ff;
+      --wire: #00e5ff;
       --paper: #111;
       --muted: #cfcfcf;
       --shadow: rgba(0,0,0,.5);
@@ -27,10 +24,7 @@
       font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
       line-height:1.25; overflow-x:hidden;
     }
-
     body > * { position: relative; z-index: 1; }
-
-    /* noisy animated background */
     .bg-noise{position:fixed; inset:0; pointer-events:none; mix-blend-mode:screen; opacity:.07;}
     .bg-noise::before{
       content:""; position:absolute; inset:-50%;
@@ -39,102 +33,67 @@
       animation: spin 30s linear infinite;
     }
     @keyframes spin{to{transform:rotate(1turn)}}
-
-    /* scanlines + flicker */
-    .scan{position:fixed; inset:0; pointer-events:none; background: repeating-linear-gradient( to bottom, rgba(255,255,255,.07), rgba(255,255,255,.07) 1px, transparent 1px, transparent 3px ); mix-blend-mode:overlay; animation: flicker 6s infinite steps(2,end);} 
+    .scan{position:fixed; inset:0; pointer-events:none; background: repeating-linear-gradient( to bottom, rgba(255,255,255,.07), rgba(255,255,255,.07) 1px, transparent 1px, transparent 3px ); mix-blend-mode:overlay; animation: flicker 6s infinite steps(2,end);}
     @keyframes flicker{ 0%,19%,21%,23%,80%,100%{opacity:.12} 20%,22%{opacity:.05} }
-
-    /* layout */
     header{position:relative; z-index:2; padding:24px 18px 0;}
     nav{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
     .tag{font-size:12px; letter-spacing:.12em; padding:6px 10px; border:1px dashed var(--ink); text-transform:uppercase}
   .lang-switch{margin-left:auto; display:flex; gap:8px; align-items:center}
   .lang-switch a{color:var(--acid); text-decoration:none; font-weight:900; border:1px dashed rgba(143,255,0,0.15); padding:6px 8px; border-radius:4px; position:relative}
   .lang-switch a:hover{background:rgba(143,255,0,0.06)}
-
-  /* Active language visual - acid green neon tube that fits the dark theme */
   .lang-switch a.active{
-    color: #071000; /* almost black for contrast on neon */
+    color: #071000;
     background: linear-gradient(90deg, rgba(143,255,0,1), rgba(143,255,0,0.9));
-    padding:8px 10px; /* slightly larger to resemble a pill */
-    border-radius:6px;
+    padding:8px 10px; border-radius:6px;
     box-shadow: 0 6px 20px rgba(143,255,0,0.08), 0 0 28px rgba(143,255,0,0.14), inset 0 0 8px rgba(0,0,0,0.45);
     border: 1px solid rgba(143,255,0,0.28);
     transform: translateY(-2px);
     transition: transform .18s ease, box-shadow .18s ease;
-    position:relative;
-    overflow:visible;
-    font-weight:900;
+    position:relative; overflow:visible; font-weight:900;
   }
-  /* inner neon tube effect */
   .lang-switch a.active::before{
-    content:''; position:absolute; inset:2px; border-radius:5px; pointer-events:none; box-shadow: 0 0 24px rgba(143,255,0,0.45), 0 0 48px rgba(143,255,0,0.12); opacity:0.95; mix-blend-mode:screen;
+    content:''; position:absolute; inset:2px; border-radius:5px; pointer-events:none;
+    box-shadow: 0 0 24px rgba(143,255,0,0.45), 0 0 48px rgba(143,255,0,0.12); opacity:0.95; mix-blend-mode:screen;
   }
-  /* animated thin glowing underline (tube-like) */
   .lang-switch a.active::after{
-    content:''; position:absolute; left:12%; right:12%; bottom:-8px; height:6px; border-radius:4px; background: linear-gradient(90deg, rgba(143,255,0,1), rgba(200,255,120,0.9)); box-shadow: 0 6px 22px rgba(143,255,0,0.25), 0 0 14px rgba(143,255,0,0.25); transform:scaleX(.96); animation: acidUnderline 1.8s ease-in-out infinite;
+    content:''; position:absolute; left:12%; right:12%; bottom:-8px; height:6px; border-radius:4px;
+    background: linear-gradient(90deg, rgba(143,255,0,1), rgba(200,255,120,0.9));
+    box-shadow: 0 6px 22px rgba(143,255,0,0.25), 0 0 14px rgba(143,255,0,0.25);
+    transform:scaleX(.96); animation: acidUnderline 1.8s ease-in-out infinite;
   }
   @keyframes acidUnderline{ 0%{transform:scaleX(.92); opacity:.85} 50%{transform:scaleX(1.02); opacity:1} 100%{transform:scaleX(.95); opacity:.9} }
-
     .hero{position:relative; z-index:1; padding:40px 18px 24px;}
     .title{font-weight:900; font-size: clamp(36px, 8vw, 96px); line-height:.9; text-transform:uppercase; letter-spacing:.02em;}
     .title .sticker{display:inline-block; transform:rotate(-2deg); background:var(--acid); color:#000; padding:.05em .2em; box-shadow:4px 4px 0 #000}
-
     .marquee{overflow:hidden; border-block: 1px solid var(--ink); background: #0e0e0e;}
     .marquee-track{
-  display: flex;
-  gap: 2rem;
-  padding: 8px 0;
-  white-space: nowrap;
-  overflow-x: auto;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
-  cursor: grab;
-  animation: none; /* Disattiva animazione automatica */
+  display: flex; gap: 2rem; padding: 8px 0; white-space: nowrap;
+  overflow-x: auto; scroll-behavior: smooth; -webkit-overflow-scrolling: touch;
+  cursor: grab; animation: none;
 }
-.marquee-track:active {
-  cursor: grabbing;
-}
-    .marquee-track{
-      /* nascondi scrollbar mantenendo lo scroll funzionale */
-      scrollbar-width: none; /* firefox */
-    }
-    .marquee-track::-webkit-scrollbar{height:0; display:none} /* webkit */
-    .marquee-track { -ms-overflow-style: none; } /* IE 10+ */
+.marquee-track:active { cursor: grabbing; }
+    .marquee-track{ scrollbar-width: none; }
+    .marquee-track::-webkit-scrollbar{height:0; display:none}
+    .marquee-track { -ms-overflow-style: none; }
     .marquee b{color:var(--acid)}
     @keyframes scroll{to{transform:translateX(-50%)}}
-
     .cta{display:flex; gap:12px; margin-top:18px; flex-wrap:wrap}
     .btn{appearance:none; border:2px solid #000; background:var(--acid); color:#000; padding:12px 16px; font-weight:900; text-transform:uppercase; letter-spacing:.05em; cursor:pointer; box-shadow:6px 6px 0 #000; transition: transform .08s ease, box-shadow .08s ease}
     .btn:hover{transform: translate(-2px,-2px); box-shadow:10px 10px 0 #000}
     .btn.alt{background:var(--wire)}
     .btn.ghost{background:transparent; color:var(--ink); border-color:var(--ink)}
-    .btn.collab-small {
-      font-size: 0.7em;
-      padding: 6px 10px;
-      box-shadow: 3px 3px 0 #000;
-      border-width: 1.5px;
-      margin-top: 4px;
-    }
-
+    .btn.collab-small { font-size: 0.7em; padding: 6px 10px; box-shadow: 3px 3px 0 #000; border-width: 1.5px; margin-top: 4px; }
     main{padding:28px 18px 90px; max-width:1100px; margin:auto;}
-
     .grid{display:grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap:18px; margin-top:12px}
     .card{background:var(--paper); border:1px solid #242424; padding:18px; box-shadow: 0 10px 40px var(--shadow); position:relative}
     .card h3{margin:0 0 6px; text-transform:uppercase; letter-spacing:.08em; font-size:14px; color:var(--muted)}
     .card p{margin:0; font-size:15px}
-
-    .glitch{
-      position:relative; display:inline-block;
-    }
-    .glitch::before,.glitch::after{
-      content:attr(data-text); position:absolute; inset:0; clip-path:polygon(0 2%,100% 2%,100% 18%,0 18%);
-    }
+    .glitch{ position:relative; display:inline-block; }
+    .glitch::before,.glitch::after{ content:attr(data-text); position:absolute; inset:0; clip-path:polygon(0 2%,100% 2%,100% 18%,0 18%); }
     .glitch::before{left:-2px; text-shadow: 1px 0 var(--hot); animation:gl1 2s infinite linear alternate}
     .glitch::after{left:2px; text-shadow: -1px 0 var(--wire); animation:gl2 1.7s infinite linear alternate}
     @keyframes gl1{ 0%{clip-path:polygon(0 2%,100% 2%,100% 18%,0 18%)} 50%{clip-path:polygon(0 60%,100% 65%,100% 80%,0 75%)} 100%{clip-path:polygon(0 30%,100% 25%,100% 40%,0 35%)} }
     @keyframes gl2{ 0%{clip-path:polygon(0 10%,100% 12%,100% 28%,0 26%)} 50%{clip-path:polygon(0 70%,100% 72%,100% 88%,0 86%)} 100%{clip-path:polygon(0 40%,100% 42%,100% 58%,0 56%)} }
-
     .stickers{position:relative; margin:30px 0}
     .stkr{position:absolute; font-weight:900; text-transform:uppercase; padding:6px 10px; transform:rotate(-6deg); box-shadow:3px 3px 0 #000}
     .stkr.a{background:var(--hot); color:#000; top:-8px; left:6px}
@@ -142,151 +101,75 @@
     .stkr.c{background:var(--wire); bottom:-8px; left:18%}
     .floating{animation:float 6s ease-in-out infinite}
     @keyframes float{ 0%,100%{transform:translateY(0) rotate(-4deg)} 50%{transform:translateY(-8px) rotate(-6deg)} }
-
-    /* Riquadro messaggi */
 .message-board {
-  max-width: 900px;
-  margin: 40px auto 0 auto;
-  padding: 28px 24px;
-  background: var(--paper);
-  border: 2.5px dashed var(--acid);
-  color: var(--ink);
-  font-size: 1.1em;
-  box-shadow: 0 6px 32px var(--shadow);
-  border-radius: 10px;
-  text-align: center;
-  letter-spacing: .02em;
-  animation: acid-dash 0.22s steps(2, end) infinite;
+  max-width: 900px; margin: 40px auto 0 auto; padding: 28px 24px;
+  background: var(--paper); border: 2.5px dashed var(--acid); color: var(--ink);
+  font-size: 1.1em; box-shadow: 0 6px 32px var(--shadow); border-radius: 10px;
+  text-align: center; letter-spacing: .02em; animation: acid-dash 0.22s steps(2, end) infinite;
 }
 @keyframes acid-dash {
   0%   { border-color: #8fff00; filter: brightness(1.2) drop-shadow(0 0 4px #b6ff4d); }
   50%  { border-color: #b6ff4d; filter: brightness(1.5) drop-shadow(0 0 10px #8fff00); }
   100% { border-color: #8fff00; filter: brightness(1.2) drop-shadow(0 0 4px #b6ff4d); }
 }
-
     footer{border-top:1px dashed #2a2a2a; padding:26px 18px; color:#bdbdbd; text-align:center}
     a{color:var(--acid)}
-
-    /* responsive embeds */
     .video{position:relative; padding-top:56.25%; background:#000; border:1px solid #242424}
     .video iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
-
-    /* image gallery placeholders */
     .shot {
-  background: linear-gradient(135deg,#1a1a1a,#0e0e0e);
-  border: 1px solid #242424;
-  aspect-ratio: 16/9;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  width: 100%;
-  height: auto;
-  box-shadow: 0 4px 20px rgba(0,0,0,.5);
+  background: linear-gradient(135deg,#1a1a1a,#0e0e0e); border: 1px solid #242424;
+  aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center;
+  font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  width: 100%; height: auto; box-shadow: 0 4px 20px rgba(0,0,0,.5);
 }
-
-    /* Banner collaboratori dentro marquee */
     .banner-collab {
-      width: 120px;
-      height: 120px;
-      aspect-ratio: 1/1;
-      object-fit: cover;
-      margin-right: 24px;
-      margin-bottom: 12px; /* breathing room below images */
-      border: 1px solid var(--acid);
+      width: 120px; height: 120px; aspect-ratio: 1/1; object-fit: cover;
+      margin-bottom: 12px; border: 1px solid var(--acid);
       background: linear-gradient(135deg,#1a1a1a,#0e0e0e);
-      box-shadow: 0 2px 8px var(--shadow);
-      border-radius: 8px;
-      display: block;
-      margin-left: auto;
-      margin-right: auto;
+      box-shadow: 0 2px 8px var(--shadow); border-radius: 8px;
+      display: block; margin-left: auto; margin-right: auto;
     }
-
-    /* Add spacing under each collab item so images don't stick to the bottom */
-    .marquee-track .collab{
-      padding-bottom: 14px; /* more vertical breathing room */
-      vertical-align: top;   /* keep items aligned at the top */
-      display: inline-block; /* ensure inline-block preserved if not set inline */
-      text-align: center;
-    }
-
-    /* Stylized neon underline for the collaborators title */
+    .marquee-track .collab{ padding-bottom: 14px; vertical-align: top; display: inline-block; text-align: center; }
     .marquee h1{
-      margin: 0 0 8px 0;
-      font-size: 16px;
-      text-transform: uppercase;
-      color: var(--acid);
-      letter-spacing: .12em;
-      font-weight: 900;
-      text-shadow: 0 0 10px rgba(143,255,0,0.12);
-      position: relative;
-      padding: 12px 0 0 0;
+      margin: 0 0 8px 0; font-size: 16px; text-transform: uppercase;
+      color: var(--acid); letter-spacing: .12em; font-weight: 900;
+      text-shadow: 0 0 10px rgba(143,255,0,0.12); position: relative; padding: 12px 0 0 0;
     }
     .marquee h1::after{
-      content: '';
-      position: absolute;
-      left: 12%;
-      right: 12%;
-      bottom: -6px;
-      height: 6px;
-      border-radius: 4px;
+      content: ''; position: absolute; left: 12%; right: 12%; bottom: -6px;
+      height: 6px; border-radius: 4px;
       background: linear-gradient(90deg, rgba(143,255,0,1), rgba(200,255,120,0.9));
       box-shadow: 0 6px 22px rgba(143,255,0,0.25), 0 0 14px rgba(143,255,0,0.25);
-      transform: scaleX(.96);
-      animation: acidUnderline 1.8s ease-in-out infinite;
+      transform: scaleX(.96); animation: acidUnderline 1.8s ease-in-out infinite;
     }
-
-/* background image soffusa  */
 body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
+  content: ""; position: fixed; inset: 0; z-index: 0;
   background: url('BACKGROUND.jpeg') center center / cover no-repeat;
-  opacity: 0.22; /* regola per più o meno trasparenza */
-  filter: blur(2px) contrast(1.1) brightness(0.8) saturate(1.1);
+  opacity: 0.22; filter: blur(2px) contrast(1.1) brightness(0.8) saturate(1.1);
   pointer-events: none;
 }
-  /* Punk banner: 4 foto + testo esplicativo (più grande) */
-  /* non forziamo lo spanning della griglia per non rompere il layout principale */
   .punk-wrapper { max-width: 1100px; margin: 18px auto; }
-    .punk-banner{
-      padding:18px; border:3px dashed var(--hot); background: linear-gradient(180deg, rgba(162,0,255,0.03), rgba(255,59,59,0.03)); display:flex; flex-direction:column; gap:14px; align-items:center; width:100%;
-    }
+    .punk-banner{ padding:18px; border:3px dashed var(--hot); background: linear-gradient(180deg, rgba(162,0,255,0.03), rgba(255,59,59,0.03)); display:flex; flex-direction:column; gap:14px; align-items:center; width:100%; }
     .punk-banner .headline{ font-weight:900; text-transform:uppercase; letter-spacing:.06em; color:var(--acid); font-size:16px}
-    /* Usa grid per le foto: 4 colonne su desktop, 2 su mobile */
     .punk-banner .photos{ display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; width:100%; max-width:1100px }
     .punk-thumb{ width:100%; aspect-ratio:16/9; object-fit:cover; border:2px solid #000; box-shadow:6px 8px 0 rgba(0,0,0,.85); transform: rotate(var(--r,0deg)); transition: transform .18s ease, filter .18s ease; filter: contrast(1.05) saturate(1.08); }
     .punk-thumb:hover{ transform: scale(1.03) rotate(0deg); filter: drop-shadow(0 12px 18px rgba(0,0,0,.65)) saturate(1.2) }
-    .punk-thumb:nth-child(1){ --r: -6deg }
-    .punk-thumb:nth-child(2){ --r: 4deg }
-    .punk-thumb:nth-child(3){ --r: -2deg }
-    .punk-thumb:nth-child(4){ --r: 3deg }
+    .punk-thumb:nth-child(1){ --r: -6deg } .punk-thumb:nth-child(2){ --r: 4deg }
+    .punk-thumb:nth-child(3){ --r: -2deg } .punk-thumb:nth-child(4){ --r: 3deg }
     .punk-banner p{ max-width:72ch; text-align:center; color:var(--muted); margin:0 }
     @media (max-width:900px){ .punk-banner .photos{ grid-template-columns: repeat(2, 1fr) } }
     @media (max-width:520px){ .punk-banner .photos{ grid-template-columns: repeat(2, 1fr); gap:10px } .punk-banner p{max-width:90vw} }
-    /* Collab role titles - punk green fluid effect */
-    .collab-role{
-      font-weight:900; color:var(--acid); font-size:12px; letter-spacing:.12em; text-transform:uppercase; margin-bottom:6px; display:inline-block; padding:4px 8px; border-radius:4px; position:relative;
-      text-shadow: 0 0 8px rgba(143,255,0,0.18);
-      overflow:hidden;
-    }
+    .collab-role{ font-weight:900; color:var(--acid); font-size:12px; letter-spacing:.12em; text-transform:uppercase; margin-bottom:6px; display:inline-block; padding:4px 8px; border-radius:4px; position:relative; text-shadow: 0 0 8px rgba(143,255,0,0.18); overflow:hidden; }
     .collab-role::after{ content:''; position:absolute; inset:0; background:linear-gradient(90deg, rgba(143,255,0,0.06), rgba(0,229,255,0.02), rgba(143,255,0,0.06)); mix-blend-mode:screen; transform:translateX(-100%); animation:acidFlow 3.2s linear infinite }
     @keyframes acidFlow{ 0%{transform:translateX(-100%)} 50%{transform:translateX(0%)} 100%{transform:translateX(100%)} }
-    /* Wallet copy styles */
     .wallet-row{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; min-width:0 }
     .wallet-label{ color:var(--muted); font-weight:700; flex:0 0 auto }
     .wallet-addr{ background:transparent; border:1px dashed #2a2a2a; padding:6px 8px; color:var(--acid); border-radius:4px; font-family:monospace; white-space:normal; word-break:break-all; overflow-wrap:anywhere; min-width:0; flex:1 1 auto }
     #copy-btc{ flex:0 0 auto }
     .copy-feedback{ margin-left:8px; color:var(--wire); font-weight:700; opacity:0; transform:translateY(-4px); transition:opacity .18s ease, transform .18s ease; flex:0 0 auto }
     .copy-feedback.show{ opacity:1; transform:translateY(0) }
-    /* Android banner sizing + placeholder (aumentato verticalmente) */
     .android-banner{ padding:28px; position:relative; overflow:visible; min-height:420px }
-    /* aumentiamo lo spazio interno in basso per lasciare area vuota (doppia rispetto a prima) */
-    .android-banner .punk-banner{ padding-bottom:140px } /* spazio interno extra in basso */
-    /* placeholder più grande in basso a destra dove inserirai il PNG */
+    .android-banner .punk-banner{ padding-bottom:140px }
     .android-placeholder{ position:absolute; width:320px; height:240px; right:18px; bottom:18px; pointer-events:auto; background:transparent; border:2px dashed rgba(255,59,59,0.14); display:flex; align-items:center; justify-content:center; overflow:hidden }
     .android-placeholder img{ width:100%; height:100%; object-fit:contain; display:block }
     @media (max-width:900px){ .android-placeholder{ width:200px; height:150px; right:12px; bottom:12px } .android-banner .punk-banner{ padding-bottom:100px } }
@@ -299,9 +182,9 @@ body::before {
 
   <header>
     <nav>
-      <span class="tag">código abierto(open source)</span>
-      <span class="tag">licencia MIT</span>
-      <span class="tag">proyecto en desarrollo</span>
+  <span class="tag">open source</span>
+  <span class="tag">godot engine 4</span>
+  <span class="tag">demo disponible</span>
   <img src="LOGO.png" width="90" alt="Logo">
       <div class="lang-switch" aria-label="Language switch">
         <a href="index.html">IT</a>
@@ -317,66 +200,66 @@ body::before {
       <span class="glitch" data-text="TRAVELERS_">TRAVELERS_</span>
       <span class="sticker">GAME</span>
     </h1>
-    <p class="mono" style="max-width:70ch; font-size:16px">Un documental interactivo y punk de mundo abierto sobre el nomadismo, las ocupaciones ilegales, las TAZ, las fiestas gratuitas y las manifestaciones. Sobrevivir en los márgenes o construir una utopía colectiva.</p>
+    <p class="mono" style="max-width:70ch; font-size:16px">TRAVELERS_GAME es un proyecto open source punk, un docu-juego que explora el nomadismo urbano, las ocupaciones y las culturas subterráneas, con escenarios en Europa e historias reales. Una experiencia inmersiva donde puedes elegir luchar, crear y solidarizarte, sin jaulas comerciales.</p>
     <div class="cta">
-      <a class="btn" href="#download">Descargar / Juega</a>
-      <a class="btn alt" href="#features">¿Por qué existe?</a>
-      <a class="btn ghost" href="#contrib">¿Te gustaría colaborar?</a>
+  <a class="btn" href="#download">Descargar la demo</a>
+  <a class="btn alt" href="#features">Descubrir el proyecto</a>
+  <a class="btn ghost" href="#contrib">Participar</a>
     </div>
   </section>
 
   <div class="marquee" aria-hidden="true">
-    <h1>Colaboradores</h1>
+  <h1>Colaboradores</h1>
     <div class="marquee-track">
       <div class="collab" style="display:inline-block; text-align:center;">
-        <div class="collab-role" data-role="Music Artist">PRODUCTOR MUSICAL</div>
-        <img class="banner-collab" src="alkaloids.png" alt="Logo collaboratore">
-        <br><a class="btn ghost collab-small" href="https://linktr.ee/Alkaloids432hz?fbclid=PAQ0xDSwMWy11leHRuA2FlbQIxMQABp3Y-WNSsO5ohnhWdCBaxkRe1Oq8anDDWRM5PV6NSgoCXE5jjzMEYsKFfwfpG_aem_GFO9h8GgStJbh3klkIVeDA" target="_blank">Visit</a>
+        <div class="collab-role">PRODUCTOR MUSICAL</div>
+        <img class="banner-collab" src="alkaloids.png" alt="Logo colaborador">
+        <br><a class="btn ghost collab-small" href="https://linktr.ee/Alkaloids432hz?fbclid=PAQ0xDSwMWy11leHRuA2FlbQIxMQABp3Y-WNSsO5ohnhWdCBaxkRe1Oq8anDDWRM5PV6NSgoCXE5jjzMEYsKFfwfpG_aem_GFO9h8GgStJbh3klkIVeDA" target="_blank">Visitar</a>
       </div>
       <div class="collab" style="display:inline-block; text-align:center;">
-        <div class="collab-role" data-role="Music Artist">GRAPHIC ARTIST</div>
-        <img class="banner-collab" src="putrefazione.png" alt="Logo collaboratore">
-        <br><a class="btn ghost collab-small" href="https://www.instagram.com/_putrefazione_/" target="_blank">Visit</a>
+        <div class="collab-role">CREW</div>
+        <img class="banner-collab" src="MUDOKON.png" alt="Logo colaborador">
+        <br><a class="btn ghost collab-small" href="https://soundcloud.com/user-676839602?ref=whatsapp-image&p=a&c=1&si=2d87d68a0c8f429ebd5ca8683514e0d3&utm_source=whatsapp&utm_medium=message&utm_campaign=social_sharing&fbclid=PAQ0xDSwMXtINleHRuA2FlbQIxMAABp0HxYfh1s1mMTD6uYMZbjugh-lLMTzx3G8d5cNczGCLeqtFz_hVEDNXe7vzO_aem_RW9Labj8asyPTFPaWUC5-w" target="_blank">Visitar</a>
       </div>
       <div class="collab" style="display:inline-block; text-align:center;">
-        <div class="collab-role" data-role="Producer">COLECTIVO</div>
-        <img class="banner-collab" src="MUDOKON.png" alt="Logo collaboratore">
-        <br><a class="btn ghost collab-small" href="https://soundcloud.com/user-676839602?ref=whatsapp-image&p=a&c=1&si=2d87d68a0c8f429ebd5ca8683514e0d3&utm_source=whatsapp&utm_medium=message&utm_campaign=social_sharing&fbclid=PAQ0xDSwMXtINleHRuA2FlbQIxMAABp0HxYfh1s1mMTD6uYMZbjugh-lLMTzx3G8d5cNczGCLeqtFz_hVEDNXe7vzO_aem_RW9Labj8asyPTFPaWUC5-w" target="_blank">Visit</a>
+        <div class="collab-role">ARTISTA GRÁFICO</div>
+        <img class="banner-collab" src="putrefazione.png" alt="Logo colaborador">
+        <br><a class="btn ghost collab-small" href="https://www.instagram.com/_putrefazione_/" target="_blank">Visitar</a>
       </div>
       <div class="collab" style="display:inline-block; text-align:center;">
-        <div class="collab-role" data-role="Crew">PRODUCTOR MUSICAL</div>
-        <img class="banner-collab" src="NETHER.png" alt="Logo collaboratore">
-        <br><a class="btn ghost collab-small" href="https://m.soundcloud.com/nether13?ref=clipboard&p=a&c=1&si=25604bf1937542fdb8b57426420d5105" target="_blank">Visit</a>
+        <div class="collab-role">PRODUCTOR MUSICAL</div>
+        <img class="banner-collab" src="NETHER.png" alt="Logo colaborador">
+        <br><a class="btn ghost collab-small" href="https://m.soundcloud.com/nether13?ref=clipboard&p=a&c=1&si=25604bf1937542fdb8b57426420d5105" target="_blank">Visitar</a>
       </div>
       <div class="collab" style="display:inline-block; text-align:center;">
-        <div class="collab-role" data-role="DJ">PRODUCTOR MUSICAL</div>
-        <img class="banner-collab" src="RUSKO.PNG" alt="Logo collaboratore">
-        <br><a class="btn ghost collab-small" href="https://soundcloud.com/gennaro-punkavvita-train?fbclid=PAQ0xDSwMXtV9leHRuA2FlbQIxMQABp9VD1ZwNwz4MFJ0rwVpn77V6Sqci4v_s77lJsZGg8NpbGPi8YPBi9Mm4kmA-_aem_BiWqSuBCkGC_opKiY9os5A" target="_blank">Visit</a>
+        <div class="collab-role">PRODUCTOR MUSICAL</div>
+        <img class="banner-collab" src="RUSKO.PNG" alt="Logo colaborador">
+        <br><a class="btn ghost collab-small" href="https://soundcloud.com/gennaro-punkavvita-train?fbclid=PAQ0xDSwMXtV9leHRuA2FlbQIxMQABp9VD1ZwNwz4MFJ0rwVpn77V6Sqci4v_s77lJsZGg8NpbGPi8YPBi9Mm4kmA-_aem_BiWqSuBCkGC_opKiY9os5A" target="_blank">Visitar</a>
       </div>
       <div class="collab" style="display:inline-block; text-align:center;">
-        <div class="collab-role" data-role="Graphic Artist">COLECTIVO</div>
-        <img class="banner-collab" src="CAVISI_LENTI.png" alt="Logo collaboratore">
-        <br><a class="btn ghost collab-small" href="https://cavisilienti.com/" target="_blank">Visit</a>
+        <div class="collab-role">CREW</div>
+        <img class="banner-collab" src="CAVISI_LENTI.png" alt="Logo colaborador">
+        <br><a class="btn ghost collab-small" href="https://cavisilienti.com/" target="_blank">Visitar</a>
       </div>
       <div class="collab" style="display:inline-block; text-align:center;">
-        <div class="collab-role" data-role="Label">CENTRO CULTURAL</div>
-        <img class="banner-collab" src="RARE.png" alt="Logo collaboratore">
-        <br><a class="btn ghost collab-small" href="https://www.instagram.com/r.a.r.e_bcn/?igsh=MTZ5MWozaDRtYndvdQ%3D%3D#" target="_blank">Visit</a>
+        <div class="collab-role">CENTRO CULTURAL</div>
+        <img class="banner-collab" src="RARE.png" alt="Logo colaborador">
+        <br><a class="btn ghost collab-small" href="https://www.instagram.com/r.a.r.e_bcn/?igsh=MTZ5MWozaDRtYndvdQ%3D%3D#" target="_blank">Visitar</a>
       </div>
       <div class="collab" style="display:inline-block; text-align:center;">
-        <div class="collab-role" data-role="Artist">PRODUCTOR MUSICAL</div>
-        <img class="banner-collab" src="ASHE.png" alt="Logo collaboratore">
-        <br><a class="btn ghost collab-small" href="https://www.instagram.com/ashe_403/?igsh=bGI4ZXN3ZGhuM21w#" target="_blank">Visit</a>
+        <div class="collab-role">PRODUCTOR MUSICAL</div>
+        <img class="banner-collab" src="ASHE.png" alt="Logo colaborador">
+        <br><a class="btn ghost collab-small" href="https://www.instagram.com/ashe_403/?igsh=bGI4ZXN3ZGhuM21w#" target="_blank">Visitar</a>
       </div>
       <div class="collab" style="display:inline-block; text-align:center;">
-        <div class="collab-role" data-role="Musician">PRODUCTOR MUSICAL</div>
-        <img class="banner-collab" src="KENAN.png" alt="Logo collaboratore">
-        <br><a class="btn ghost collab-small" href="https://www.instagram.com/kenan_mdk/?igsh=ZHUwdGJmejN6ZHlh#" target="_blank">Visit</a>
+        <div class="collab-role">PRODUCTOR MUSICAL</div>
+        <img class="banner-collab" src="KENAN.png" alt="Logo colaborador">
+        <br><a class="btn ghost collab-small" href="https://www.instagram.com/kenan_mdk/?igsh=ZHUwdGJmejN6ZHlh#" target="_blank">Visitar</a>
       </div>
       <div class="collab" style="display:inline-block; text-align:center;">
-        <div class="collab-role" data-role="Collective">ARTISTA GRÁFICO</div>
-        <img class="banner-collab" src="DELIRIUM CONTROL.jpg" alt="Logo collaboratore">
-        <br><a class="btn ghost collab-small" href="https://www.instagram.com/deliriumcontrol/?igsh=MWY2ZjhhdHVza2psaQ%3D%3D#" target="_blank">Visit</a>
+        <div class="collab-role">ARTISTA GRÁFICO</div>
+        <img class="banner-collab" src="DELIRIUM CONTROL.jpg" alt="Logo colaborador">
+        <br><a class="btn ghost collab-small" href="https://www.instagram.com/deliriumcontrol/?igsh=MWY2ZjhhdHVza2psaQ%3D%3D#" target="_blank">Visitar</a>
       </div>
     </div>
   </div>
@@ -385,71 +268,84 @@ body::before {
     <section id="features" class="grid">
       <article class="card">
         <h3>Visión</h3>
-        <p>Un juego menos emprendedor y más humano: práctica, conflicto y cuidado. No se asciende en la escala del poder: se inventan espacios de libertad. Este videojuego pretende desafiar todas las formas de sociedad y estandarización, con un código abierto y público que es gratuito para siempre.</p>
+        <p>La visión es un mundo donde el juego se convierte en una práctica de libertad: construye espacios autogestionados, crea redes con las comunidades y experimenta la resistencia creativa lejos de las lógicas de beneficio.</p>
       </article>
       <article class="card">
-        <h3>contenido</h3>
-        <p>Nómadismo, ocupaciones, TAZ, fiestas gratuitas, manifestaciones. Historias corales, música original, estética sucia y animada. El primer videojuego que aborda temas «incómodos» para la sociedad.</p>
+        <h3>Contenidos</h3>
+        <p>Explora el nomadismo, las ocupaciones y las TAZ a través de misiones, diálogos, música punk y escenarios inspirados en free parties y manifestaciones. Una narración coral con personajes reales y banda sonora original.</p>
       </article>
       <article class="card">
-        <h3>Estado del proyecto</h3>
-        <p>Actualmente está siendo desarrollado por un único desarrollador (código, modelos, animaciones). ¡Recursos comunitarios con licencias gratuitas y música de los mejores artistas del sector! ¡Cualquiera que quiera participar y aportar su arte, que se ponga en contacto conmigo!</p>
+        <h3>Hoja de ruta</h3>
+        <p>Versión escritorio (Windows), hoja de ruta Android, soporte multilingüe, sistema de mods y comunidad de assets. Cada versión será open source y documentada en GitHub.</p>
       </article>
       <article class="card">
         <h3>Licencia</h3>
-        <p>MIT: usar, estudiar, modificar, compartir. Las canciones siguen siendo propiedad de sus respectivos autores (créditos incluidos).</p>
+        <p><strong>Código fuente &amp; assets originales:</strong> Copyright © 2026 IncorrectyGames. Todos los derechos reservados.</p>
+        <p><strong>Assets de terceros:</strong> permanecen bajo sus licencias respectivas (CC-BY, CC0, Mixamo License, etc.) — ver sección Créditos.</p>
+        <p><strong>Música:</strong> publicada por los artistas bajo <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener" style="color:var(--acid)">Creative Commons CC-BY 4.0</a> antes de su inclusión en el proyecto.</p>
       </article>
     </section>
 
     <div class="stickers">
-      <span class="stkr a floating">NO GODS</span>
-      <span class="stkr b floating">NO BOSSES</span>
-      <span class="stkr c floating">MAKE SPACE</span>
+      <span class="stkr a floating">SIN DIOSES</span>
+      <span class="stkr b floating">SIN JEFES</span>
+      <span class="stkr c floating">CREA ESPACIO</span>
     </div>
 
-    <section class="grid" aria-label="Media del gioco">
+    <section class="grid" aria-label="Medios del juego">
       <div class="card">
-        <h3>Trailer</h3>
+        <h3>Tráiler</h3>
         <div class="video">
-          <iframe src="https://www.youtube.com/embed/zqvcSxh2MLM" allowfullscreen></iframe>
+          <iframe src="https://www.youtube.com/watch?v=2WV8SBn4M_I" allowfullscreen></iframe>
         </div>
       </div>
       <div class="card">
         <h3>Capturas de pantalla</h3>
         <div class="grid">
-          <img class="shot" src="opwnworld.PNG" alt="Screenshot 1 di Travelers Game">
-          <img class="shot" src="CAMION.png" alt="Screenshot 1 di Travelers Game">
-          <img class="shot" src="RAVEPARTY.png" alt="Screenshot 1 di Travelers Game">
-          <img class="shot" src="openworld2.PNG" alt="Screenshot 1 di Travelers Game">
+          <img class="shot" src="drive.PNG" alt="Captura de pantalla 1 de Travelers Game">
+          <img class="shot" src="CAMION.png" alt="Captura de pantalla 2 de Travelers Game">
+          <img class="shot" src="RAVEPARTY.png" alt="Captura de pantalla 3 de Travelers Game">
+          <img class="shot" src="openworld2.PNG" alt="Captura de pantalla 4 de Travelers Game">
         </div>
       </div>
-      <!-- Punk banner con 4 foto e testo esplicativo (rimosso temporaneamente dalla griglia per non sballare il layout) -->
       <div class="card" id="download">
-        <h3>Descargar / Juega</h3>
-        <ul>
-            <li><a href="https://drive.google.com/drive/folders/1zM-coS5lyheFDX6ncIBUYpnHEmMAn7PA?usp=sharing" target="_blank" rel="noopener">DEMO WINDOWS 10/11</a> file.rar</li>
-            <li><a href="https://incorrectygames.itch.io/travelers-game" target="_blank" rel="noopener">ITCH.IO</a> Game Distibutor</li>
-        </ul>
-        <h3>Para Desarolladores</h3>
+    <h3>Descargar / Jugar</h3>
+    <ul>
+      <li>
+        <a href="https://drive.google.com/drive/u/1/folders/1L8VZXe7h3kQS6a9F8Dq5C6k3XCY0RleP" target="_blank" rel="noopener"><strong>DEMO WINDOWS — "SAVE THE SQUAT"</strong></a>
+        <span style="color:var(--muted); font-size:.85em"> — nueva versión, Godot Engine 4</span>
+      </li>
+      <li id="android-download">
+        <a href="https://drive.google.com/drive/u/1/folders/1kQ78-5vur9lyciG9y6uBkCNo77CBY-9h" target="_blank" rel="noopener"><strong>DEMO ANDROID — "SAVE THE SQUAT"</strong></a>
+        <span style="color:var(--muted); font-size:.85em"> — archivo .apk, Google Drive</span>
+      </li>
+    </ul>
+    <div style="margin-top:16px; padding:10px 14px; border:1px dashed #2a2a2a; opacity:.55; font-size:.82em; color:var(--muted)">
+      <span style="font-size:.8em; text-transform:uppercase; letter-spacing:.05em">Archivo histórico — UE5</span><br>
+      <a href="https://drive.google.com/drive/u/0/folders/1zM-coS5lyheFDX6ncIBUYpnHEmMAn7PA" target="_blank" rel="noopener" style="color:var(--muted)">DEMO UE5 — versión original</a>
+      — fea, inútil y mal hecha, pero es historia. Unreal Engine 5.
+    </div>
+  <h3>Para desarrolladores</h3>
          <ul>
             <li><a href="https://github.com/IncorrectyGames/TRAVELERS_DEV" target="_blank" rel="noopener">GIT HUB</a> TRAVELERS_FOR_DEV</li>
         </ul>
       </div>
     </section>
 
-    <!-- Banner punk esterno alla grid degli elementi principali (posizionato sotto la sezione media) -->
     <div class="punk-wrapper">
       <div class="card android-banner">
         <div class="punk-banner">
-          <div class="headline">Versión para Android</div>
+          <div class="headline">🎉 Versión Android — ¡YA DISPONIBLE!</div>
           <div class="photos" aria-hidden="false">
             <img class="punk-thumb" src="screenshot android.jpg" alt="screenshot 1">
             <img class="punk-thumb" src="screenshot android 2.jpg" alt="screenshot 2">
             <img class="punk-thumb" src="screenshot android 3.jpg" alt="screenshot 3">
             <img class="punk-thumb" src="screenshot android 4.jpg" alt="screenshot 4">
           </div>
-          <p>Mi objetivo es desarrollar una versión del proyecto tanto para Windows como para Android. Es un objetivo ambicioso, pero sin duda alcanzable. Actualmente me encuentro en la fase de desarrollo y aún no he lanzado una demo para Android.</p>
-          <!-- placeholder dove inserire un PNG in basso a destra -->
+          <p>¡La demo de Android está por fin disponible! Gracias a todos por la paciencia y las peticiones — nos empujasteis a hacerla realidad. Descárgala abajo y buen viaje.</p>
+          <div style="margin-top:12px">
+            <a class="btn" href="#download" style="margin-right:8px">Descargar la demo Android</a>
+          </div>
           <div class="android-placeholder" aria-hidden="false">
             <img src="PunkAndroid.png" alt="Punk Android" />
           </div>
@@ -460,110 +356,203 @@ body::before {
     <section id="about" class="grid" style="margin-top:24px">
       <article class="card">
         <h3>MANIFIESTO</h3>
-        <p>Este juego no es neutral. Es un testimonio interactivo de las comunidades que crean espacios autónomos temporales para experimentar el arte, la música y la solidaridad al margen de las normas.</p>
+        <p>El juego es un espacio político: cuenta historias de personas que inventan prácticas de libertad, conservan la memoria colectiva y practican la ayuda mutua.</p>
       </article>
       <article class="card">
         <h3>Tecnología</h3>
-        <p>Desarrollado con Unreal Engine 5. El código fuente permanecerá abierto y todos los modelos y contenidos se publicarán en GitHub.</p>
+        <p>La versión 1.0 del juego fue desarrollada con <strong>Unreal Engine 5</strong>, con pipelines de assets abiertos y desarrollo en GitHub. Las versiones anteriores (UE5) siguen disponibles y descargables.</p>
+        <p style="margin-top:8px">A partir de ahora, el desarrollo continúa con <strong style="color:var(--acid)">Godot Engine 4</strong> — motor open source, ligero y multiplataforma. Nuevo capítulo, misma filosofía DIY.</p>
       </article>
       <article class="card">
         <h3>Créditos</h3>
-        <p>Desarrollador del juego: (Solo un desarrollador)  <p>
-           Modelos: Dev y online (Sketchfab, Cgtrader) </p>
-           Recursos 3D gratuitos: autores acreditados en los créditos.
-            <p> Animaciones: (Mixamo)  </p>
-           <p> Música: amigos y grupos independientes.   </p>
-            <br/> Recursos 3D gratuitos: autores acreditados en los créditos.<br/>
+        <p>Desarrollador: IncorrectyGames (dev único) — Equipo creativo: comunidad, artistas y músicos independientes.</p>
+        <p>Modelos 3D: RigModels.com, Sketchfab.com, CGTrader.com — autores citados en la sección de créditos completos.</p>
+        <p>Animaciones: Mixamo (Adobe Inc.)</p>
+        <p>Música: crews y productores autónomos — <a href="#credits-full" style="color:var(--acid)">ver créditos completos ↓</a></p>
       </article>
     </section>
 
     <section id="contrib" class="grid" style="margin-top:24px">
       <article class="card">
         <h3>Cómo contribuir</h3>
-        <p>Ponte en contacto con el desarrollador si deseas enviar modelos 3D o si te gustaría utilizar tus pistas como banda sonora del juego.</p>
-        <p>¿Me invitas a un café?</p>
-        <!-- Wallet row: address + copy button -->
+        <p>Contacta al desarrollador si quieres enviar modelos 3D o si deseas que tus pistas sean usadas como banda sonora del juego.</p>
+        <p>¿Te apetece invitarme a un café?</p>
         <div class="wallet-row" style="margin-top:8px;">
           <span class="wallet-label">₿ (bitcoin):</span>
           <code id="btc-address" class="wallet-addr">bc1qca5c33k7at6gpsc3nw6ejq9yjntfddj2l2rf9s</code>
-          <button id="copy-btc" class="btn ghost" type="button" aria-label="Copia indirizzo Bitcoin">Copiar</button>
+          <button id="copy-btc" class="btn ghost" type="button" aria-label="Copiar dirección Bitcoin">Copiar</button>
           <span id="copy-feedback" class="copy-feedback" aria-hidden="true">¡Copiado!</span>
         </div>
-        <p style="margin-top:8px">Si no tienes dinero, juega y diviértete sin límites ni exclusiones.</p>
+  <p style="margin-top:8px">Si no tienes dinero, juega y diviértete sin límites ni exclusiones</p>
       </article>
       <article class="card">
-        <h3>Hoja de ruta  </h3>
+  <h3>Hoja de ruta</h3>
         <ul>
-          <li>Experiencia de vida punk: fiestas gratuitas, desalojos, marchas, T.A.Z. y mucho más.</li>
-          <li>Simulación basada en la experiencia real de un punk en Europa. </li>
-          <li>Entretenga en tantas plataformas como sea posible y lleve este sueño a los dispositivos móviles.</li>
-          <li>Personaliza tu juego para disfrutar de una experiencia más personalizada.</li>
+          <li>Experiencia de vida punk: free parties, desahucios, manifestaciones, T.A.Z. y mucho más</li>
+          <li>Simulación basada en la experiencia de vida de un punk en Europa</li>
+          <li>Llevar el juego a tantas plataformas como sea posible y lanzar una versión móvil</li>
+          <li>Personaliza tu juego para una experiencia más personal</li>
         </ul>
       </article>
       <article class="card">
-        <h3>Contacto</h3>
-        <ul> 
-        <p><li><a>travelers.game23@gmail.com</a></p>
-           <li><a href="https://www.instagram.com/travelers_game?igsh=MTFlMWd2aDMzYTFmZw==" target="_blank" rel="noopener">INSTAGRAM</a> </li>
+        <h3>CONTACTO</h3>
+        <ul>
+          <li><a>travelers.game23@gmail.com</a></li>
+          <li><a href="https://www.instagram.com/travelers_game?igsh=MTFlMWd2aDMzYTFmZw==" target="_blank" rel="noopener">INSTAGRAM</a></li>
         </ul>
      </article>
     </section>
   </main>
 
-  <!-- Riquadro messaggi -->
   <section class="message-board">
-    <p> Las fiestas gratuitas se centran en el concepto de libre acceso y autogestión.
-Se organizan fuera de los circuitos comerciales, en marcado contraste con la música convencional y los grandes festivales industrializados.
-Ser «gratuito» no solo significa la ausencia de costes, sino también la idea de participación horizontal y creación colectiva.
-Do It Yourself (DIY): una filosofía que impregna estos eventos, en los que todos los participantes contribuyen activamente.</p>
-    <p>Ser «libre» no solo significa la ausencia de costes, sino también la idea de participación horizontal y creación colectiva.
-TAZ - Zona Autónoma Temporal
-El término TAZ (Zona Autónoma Temporal) fue introducido por el filósofo anarquista Hakim Bey (seudónimo de Peter Lamborn Wilson)
-en su ensayo de 1991.
- Se refiere a una forma de resistencia a la estructura de control del Estado y el capitalismo mediante la creación de espacios temporales de libertad.</p>
-    <p>Una TAZ es un espacio físico o simbólico en el que se suspenden las normas y las estructuras de control.
-No pretende subvertir el sistema de forma permanente, sino crear una «burbuja» temporal de libertad en la que las personas puedan expresarse sin restricciones.
-Funciona según los principios de autogestión, autoorganización y ayuda mutua.
-Conexión con las raves y las fiestas libres:
+    <p>Los free parties se basan en el concepto de acceso libre y autogestión. Se organizan fuera de los circuitos comerciales, en marcado contraste con la música mainstream y los grandes festivales industriales. Ser "libres" no se refiere solo a la ausencia de costes, sino también a la idea de participación horizontal y creación colectiva. <strong>Do It Yourself (DIY)</strong>: una filosofía que impregna estos eventos, en los que cada participante contribuye activamente.</p>
 
-Las raves y las fiestas libres son ejemplos perfectos de TAZ, ya que tienen lugar en lugares efímeros y escapan a la regulación institucional.
-Se disuelven antes de que puedan ser asimiladas o reprimidas, dejando una huella cultural y simbólica.
-Impacto filosófico:
+    <p>Ser "libres" no se refiere solo a la ausencia de costes, sino también a la idea de participación horizontal y creación colectiva.</p>
 
-La TAZ representa un experimento anarquista, en el que la creatividad, la colaboración y la libertad individual ocupan un lugar central.
-Es un modelo para nuevas formas de resistencia y organización en la sociedad contemporánea.</p>
+    <p><strong>TAZ — Zona Autónoma Temporal</strong><br>
+    El término TAZ fue introducido por el filósofo anarquista Hakim Bey (seudónimo de Peter Lamborn Wilson) en su ensayo de 1991. Se refiere a una forma de resistencia a la estructura de control del estado y el capitalismo mediante la creación de espacios temporales de libertad.</p>
+
+    <p>Una TAZ es un espacio físico o simbólico en el que las normas y las estructuras de control quedan suspendidas. No tiene como objetivo subvertir permanentemente el sistema, sino crear una "burbuja" temporal de libertad donde las personas puedan expresarse sin restricciones. Funciona según principios de autogestión, auto-organización y ayuda mutua.</p>
+
+    <p><strong>Conexión con raves y free parties:</strong> Los raves y los free parties son ejemplos perfectos de TAZ, ya que tienen lugar en espacios efímeros y eluden la regulación institucional. Se disuelven antes de poder ser asimilados o reprimidos, dejando una huella cultural y simbólica.</p>
+
+    <p><strong>Impacto filosófico:</strong> La TAZ representa un experimento anarquista, donde la creatividad, la colaboración y la libertad individual están en el centro. Es un modelo para nuevas formas de resistencia y organización en la sociedad contemporánea.</p>
+
+    <p>Los free parties y raves se convierten en el proyecto en una forma de liberación: espacios temporales donde artistas y comunidades se autogestionen, construyen relaciones horizontales y comparten creatividad fuera del mercado.</p>
+
+    <p>La filosofía de base es el DIY. Este juego es una invitación a participar, construir y difundir juntos, no como espectador sino como actor.</p>
+  </section>
+
+  <section id="credits-full" style="max-width:960px; margin:48px auto; padding:0 16px">
+    <h2 class="mono" style="color:var(--acid); border-bottom:1px solid #2a2a2a; padding-bottom:8px; margin-bottom:24px">✨ CRÉDITOS COMPLETOS</h2>
+
+    <div class="card" style="margin-bottom:16px">
+      <h3>🎵 Colaboradores — Música &amp; Sonido</h3>
+      <p style="color:var(--muted); margin-bottom:16px">Gracias a todos los crews y artistas que creyeron en este proyecto y contribuyeron con su música. Sin vosotros el squat estaría en silencio.</p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px">
+        <div><strong style="color:var(--acid)">KENAN MDK</strong><br>
+          <a href="https://www.instagram.com/kenan_mdk" target="_blank" rel="noopener" style="color:var(--muted); font-size:.85em">Instagram</a> ·
+          <a href="https://soundcloud.com/user-676839602" target="_blank" rel="noopener" style="color:var(--muted); font-size:.85em">SoundCloud</a></div>
+        <div><strong style="color:var(--acid)">NETHER</strong><br>
+          <a href="https://www.instagram.com/nether.clcrew" target="_blank" rel="noopener" style="color:var(--muted); font-size:.85em">Instagram</a> ·
+          <a href="https://soundcloud.com/nether13" target="_blank" rel="noopener" style="color:var(--muted); font-size:.85em">SoundCloud</a> ·
+          <a href="https://cavisilienti.com" target="_blank" rel="noopener" style="color:var(--muted); font-size:.85em">Web</a></div>
+        <div><strong style="color:var(--acid)">CAVISI LIENTI CREW</strong><br>
+          <a href="https://www.instagram.com/cavisilienti.sound6tem" target="_blank" rel="noopener" style="color:var(--muted); font-size:.85em">Instagram</a> ·
+          <a href="https://soundcloud.com/user-633778983" target="_blank" rel="noopener" style="color:var(--muted); font-size:.85em">SoundCloud</a> ·
+          <a href="https://cavisilienti.com" target="_blank" rel="noopener" style="color:var(--muted); font-size:.85em">Web</a></div>
+        <div><strong style="color:var(--acid)">MUDOKON SOUND</strong><br>
+          <a href="https://www.instagram.com/mudokon.soundsystem" target="_blank" rel="noopener" style="color:var(--muted); font-size:.85em">Instagram</a> ·
+          <a href="https://soundcloud.com/user-676839602" target="_blank" rel="noopener" style="color:var(--muted); font-size:.85em">SoundCloud</a></div>
+        <div><strong style="color:var(--acid)">P.U.T.R.E.F.A.Z.I.O.N.E.</strong><br>
+          <a href="https://www.instagram.com/_putrefazione_" target="_blank" rel="noopener" style="color:var(--muted); font-size:.85em">Instagram</a> ·
+          <a href="https://opensea.io/PUTREFAZIONE_ART" target="_blank" rel="noopener" style="color:var(--muted); font-size:.85em">OpenSea</a></div>
+        <div><strong style="color:var(--acid)">ASHE.303</strong><br>
+          <a href="https://www.instagram.com/ashe_403" target="_blank" rel="noopener" style="color:var(--muted); font-size:.85em">Instagram</a> ·
+          <a href="https://soundcloud.com/ashenafi-vives-many" target="_blank" rel="noopener" style="color:var(--muted); font-size:.85em">SoundCloud</a></div>
+        <div><strong style="color:var(--acid)">RUSKO FAMILY</strong><br>
+          <a href="https://www.instagram.com/ruskofamily" target="_blank" rel="noopener" style="color:var(--muted); font-size:.85em">Instagram</a> ·
+          <a href="https://soundcloud.com/gennaro-punkavvita-train" target="_blank" rel="noopener" style="color:var(--muted); font-size:.85em">SoundCloud</a></div>
+        <div><strong style="color:var(--acid)">R.A.R.E</strong><br>
+          <a href="https://www.instagram.com/r.a.r.e_bcn" target="_blank" rel="noopener" style="color:var(--muted); font-size:.85em">Instagram</a> ·
+          <a href="https://rarerecords.bandcamp.com/album/va-r-a-r-e-friends" target="_blank" rel="noopener" style="color:var(--muted); font-size:.85em">Bandcamp</a></div>
+        <div><strong style="color:var(--acid)">ALKALOIDS.432HZ</strong><br>
+          <a href="https://www.instagram.com/alkaloids432hz" target="_blank" rel="noopener" style="color:var(--muted); font-size:.85em">Instagram</a> ·
+          <a href="https://soundcloud.com/alkaloids432hz" target="_blank" rel="noopener" style="color:var(--muted); font-size:.85em">SoundCloud</a> ·
+          <a href="https://linktr.ee/Alkaloids432hz" target="_blank" rel="noopener" style="color:var(--muted); font-size:.85em">Linktree</a></div>
+        <div><strong style="color:var(--acid)">GTP — GIPSY TRAVELLER PRODUCTION</strong><br>
+          <a href="https://www.instagram.com/gtp_gipsytravellerproduction" target="_blank" rel="noopener" style="color:var(--muted); font-size:.85em">Instagram</a> ·
+          <a href="https://linktr.ee/Alkaloids432hz" target="_blank" rel="noopener" style="color:var(--muted); font-size:.85em">Linktree</a></div>
+        <div><strong style="color:var(--acid)">DELIRIUM CONTROL</strong><br>
+          <a href="https://www.instagram.com/deliriumcontrol" target="_blank" rel="noopener" style="color:var(--muted); font-size:.85em">Instagram</a> ·
+          <a href="https://linktr.ee/Alkaloids432hz" target="_blank" rel="noopener" style="color:var(--muted); font-size:.85em">Linktree</a></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <h3>🛠 Herramientas &amp; Tecnologías</h3>
+      <ul style="line-height:1.9">
+        <li><strong>Motor de juego (v1.x):</strong> Unreal Engine 5</li>
+        <li><strong>Motor de juego (v2.x+):</strong> <a href="https://godotengine.org" target="_blank" rel="noopener" style="color:var(--acid)">Godot Engine 4</a></li>
+        <li><strong>Terrain:</strong> Terrain3D (addon)</li>
+        <li><strong>Joystick virtual:</strong> <a href="https://github.com/MarcoFazioRandom/Virtual-Joystick-Godot" target="_blank" rel="noopener" style="color:var(--acid)">Virtual-Joystick-Godot</a> — Marco Fazio Random</li>
+        <li><strong>Botones táctiles:</strong> <a href="https://github.com/Alprnn357/alp-touch-buttons" target="_blank" rel="noopener" style="color:var(--acid)">alp-touch-buttons</a> — Alprnn357</li>
+      </ul>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <h3>🗿 Modelos 3D — RigModels.com</h3>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:6px; font-size:.85em; color:var(--muted)">
+        <span>Camper 2 · Van 2 (Blue Van) · Van 4 (Camping Bus) · Camper 3 · Van 3 (Van Classic) · Camper 4x4 (Camper Truck) · Stand (Display Tent) · Motorhome 1 · Camper 1 · Truck 1 (Cargo Truck) · Gas Station · Ladder · Abandoned House · BSP Scene · Roland DJ · Laptop · NPC Jonny · Rulotte (Caravan Trailer) · Van · Solar Panels · Wooden Crates · NPC Ciccione · NPC Molly (Detroit Traci Jericho) · NPC Ashley (Chloe Price) · NPC Cops (Police Man) · Car Wheels · City Props Collection · Gate · Male Hat</span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <h3>🗿 Modelos 3D — Sketchfab.com</h3>
+      <div style="font-size:.85em; color:var(--muted); line-height:1.8">
+        Parking Lot · Funktion-One Speakers · Funktion One RES 2 · Bass Bin Subwoofer · Teknival Sound System · Nikos Tattoo · Shally Punk · Fence Pack · Sound System Dub · Potato · NPC Punk · Lake · Battery · Bin Bass Subwoofer · Void Subwoofer · Trees Low Poly · Rural Buildings · Graffiti Alley · Favela · Hospital · Side Fill · Gantung Sound · DJ Room (Splatoon 3 DJ Booth) · Phone (Low Poly Mobile) · Sound Groundsteak Indoor
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <h3>🗿 Modelos 3D — CGTrader.com</h3>
+      <p style="color:var(--muted); font-size:.85em">Funktion-One Pack</p>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <h3>🎨 Texturas &amp; Animaciones</h3>
+      <ul style="line-height:1.9; font-size:.9em">
+        <li>Ground Textures (Dry Leaves) — <a href="https://opengameart.org/content/ground-textures-dryleavesjpg" target="_blank" rel="noopener" style="color:var(--acid)">OpenGameArt</a></li>
+        <li>White Asphalt Tiling 512px — <a href="https://opengameart.org/content/white-asphalt-tilling-512px" target="_blank" rel="noopener" style="color:var(--acid)">OpenGameArt</a></li>
+        <li>Varied Brick Wall (con normalmap) — <a href="https://opengameart.org/content/varied-brick-wall-seamless-texture-with-normalmap" target="_blank" rel="noopener" style="color:var(--acid)">OpenGameArt</a></li>
+        <li>Basic Star Flat Vector — <a href="https://www.freepik.es/vector-gratis/basic-star-flat-vector_41285198.htm" target="_blank" rel="noopener" style="color:var(--acid)">Freepik</a></li>
+        <li>Animaciones: <a href="https://www.mixamo.com" target="_blank" rel="noopener" style="color:var(--acid)">Mixamo</a> — Adobe Inc.</li>
+      </ul>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <h3>⚖ Licencia</h3>
+      <p><strong>Código fuente y assets originales:</strong><br>
+      Copyright © 2026 IncorrectyGames. All Rights Reserved.<br>
+      El código fuente original, los diseños y los assets creados por IncorrectyGames son propiedad exclusiva del autor. No se permite ninguna reproducción, distribución o modificación sin autorización escrita explícita.</p>
+      <p style="margin-top:12px"><strong>Assets de terceros:</strong><br>
+      Los modelos 3D, texturas, animaciones y otros assets de terceros permanecen bajo sus licencias originales respectivas (CC-BY, CC0, Mixamo License, etc.) y son atribuidos a sus respectivos autores en la sección de créditos anterior.</p>
+      <p style="margin-top:12px"><strong>Música:</strong><br>
+      Todos los temas musicales presentes en el juego fueron publicados por los artistas bajo licencia <strong>Creative Commons CC-BY 4.0</strong> antes de su inclusión en el proyecto. Se permite el uso, la distribución y el compartido, incluso comercial, siempre que se atribuya el crédito a los autores originales. Los derechos morales y de autoría permanecen en los respectivos artistas.<br>
+      <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener" style="color:var(--acid)">creativecommons.org/licenses/by/4.0</a></p>
+    </div>
+
+    <div style="text-align:center; padding:32px 0; color:var(--muted)">
+      <p style="font-size:1.1em; margin-bottom:8px"><strong style="color:var(--wire)">❤ GRACIAS</strong></p>
+      <p>A todas las okupas, los squats y los centros sociales que resisten cada día.</p>
+      <p>A quienes tocaron música al amanecer sin preguntarse por qué.</p>
+      <p>A quienes creyeron que este juego valía la pena.</p>
+      <p style="margin-top:16px; color:var(--acid); font-style:italic">"La okupa no es un crimen, es una forma de vida."</p>
+    </div>
   </section>
 
   <footer>
-    <small class="mono">© <span id="year"></span> TRAVELERS_GAME — MIT. Sin publicidad, sin microtransacciones.</small>
+    <small class="mono">© <span id="year"></span> TRAVELERS_GAME — Open Source. Sin publicidad, sin microtransacciones.</small>
   </footer>
 
   <script>
-    // update year
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
   <script>
-    // Mark active language link based on current filename for a clear cyberpunk indicator
     (function(){
       try{
         var links = document.querySelectorAll('.lang-switch a');
         var file = location.pathname.split('/').pop().toLowerCase();
-        var map = {
-          'index.html': 'it',
-          'index_en.html': 'en',
-          'index_es.html': 'es',
-          'index_fr.html': 'fr'
-        };
-        var lang = map[file] || 'es';
+        var map = { 'index.html': 'it', 'index_en.html': 'en', 'index_es.html': 'es', 'index_fr.html': 'fr' };
+        var lang = map[file] || 'it';
         links.forEach(function(a){
           var txt = a.textContent.trim().toLowerCase();
           if(txt === lang) a.classList.add('active');
         });
-      }catch(e){/* noop */}
+      }catch(e){}
     })();
   </script>
   <script>
-    // Copy BTC address button
     (function(){
       var btn = document.getElementById('copy-btc');
       var addrEl = document.getElementById('btc-address');
@@ -571,24 +560,21 @@ Es un modelo para nuevas formas de resistencia y organización en la sociedad co
       if(!btn || !addrEl) return;
       var address = addrEl.textContent.trim();
       function showFeedback(){
-        fb.classList.add('show');
-        fb.setAttribute('aria-hidden','false');
+        fb.classList.add('show'); fb.setAttribute('aria-hidden','false');
         setTimeout(function(){ fb.classList.remove('show'); fb.setAttribute('aria-hidden','true'); }, 1500);
       }
       btn.addEventListener('click', function(){
         if(navigator.clipboard && navigator.clipboard.writeText){
           navigator.clipboard.writeText(address).then(showFeedback, function(){ fallbackCopy(address); });
-        } else {
-          fallbackCopy(address);
-        }
+        } else { fallbackCopy(address); }
       });
       function fallbackCopy(text){
         try{
           var ta = document.createElement('textarea');
           ta.value = text; ta.style.position='fixed'; ta.style.left='-9999px'; document.body.appendChild(ta); ta.select();
           var ok = document.execCommand('copy'); document.body.removeChild(ta);
-          if(ok) showFeedback(); else alert('Copy failed - please select and copy manually');
-        }catch(e){ alert('Copy not supported: select and copy manually.'); }
+          if(ok) showFeedback(); else alert('Copia fallida - selecciona y copia manualmente');
+        }catch(e){ alert('Copia no soportada: selecciona y copia manualmente.'); }
       }
     })();
   </script>
