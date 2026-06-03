@@ -365,15 +365,20 @@ body::before {
     </div>
 
     <section class="grid" aria-label="Médias du jeu">
-      <div class="card">
+      <div class="card" style="grid-column:1/-1">
         <h3>Bande-annonce</h3>
-        <div class="video">
-          <iframe src="https://www.youtube.com/watch?v=2WV8SBn4M_I" allowfullscreen></iframe>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:18px">
+          <div class="video">
+            <iframe src="https://www.youtube.com/embed/o3NZC8gyV7k" title="Bande-annonce 1 — Travelers Game" allowfullscreen></iframe>
+          </div>
+          <div class="video">
+            <iframe src="https://www.youtube.com/embed/_oEJ60dyPTA" title="Bande-annonce 2 — Travelers Game" allowfullscreen></iframe>
+          </div>
         </div>
       </div>
-      <div class="card">
+      <div class="card" style="grid-column:1/-1">
         <h3>Captures d'écran</h3>
-        <div class="grid">
+        <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px; margin-top:10px">
           <img class="shot" src="drive.PNG" alt="Capture d'écran 1 de Travelers Game">
           <img class="shot" src="CAMION.png" alt="Capture d'écran 2 de Travelers Game">
           <img class="shot" src="RAVEPARTY.png" alt="Capture d'écran 3 de Travelers Game">
@@ -605,6 +610,8 @@ body::before {
 
   <footer>
     <small class="mono">© <span id="year"></span> TRAVELERS_GAME — Open Source. Aucune publicité, aucune microtransaction.</small>
+    <br>
+    <small class="mono"><a href="https://www.termsfeed.com/live/05bdc832-6ec5-4fd4-aea3-7849a9ba0442" target="_blank" rel="noopener">Politique de Confidentialité</a></small>
   </footer>
 
   <script>

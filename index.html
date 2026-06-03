@@ -409,24 +409,36 @@ body::before {
       <span class="stkr c floating">MAKE SPACE</span>
     </div>
 
-    <section class="grid" aria-label="Media del gioco">
+    <!-- VIDEO: 2 trailer affiancati -->
+    <section style="display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:18px; margin-top:12px" aria-label="Video del gioco">
       <div class="card">
-        <h3>Trailer</h3>
+        <h3>Trailer 1</h3>
         <div class="video">
-          <iframe src="https://www.youtube.com/watch?v=2WV8SBn4M_I" allowfullscreen></iframe>
+          <iframe src="https://www.youtube.com/embed/o3NZC8gyV7k" title="Trailer 1 — Travelers Game" allowfullscreen></iframe>
         </div>
       </div>
       <div class="card">
-        <h3>Screenshots</h3>
-        <div class="grid">
-          <img class="shot" src="drive.PNG" alt="Screenshot 1 di Travelers Game">
-          <img class="shot" src="CAMION.png" alt="Screenshot 1 di Travelers Game">
-          <img class="shot" src="RAVEPARTY.png" alt="Screenshot 1 di Travelers Game">
-          <img class="shot" src="openworld2.PNG" alt="Screenshot 1 di Travelers Game">
+        <h3>Trailer 2</h3>
+        <div class="video">
+          <iframe src="https://www.youtube.com/embed/_oEJ60dyPTA" title="Trailer 2 — Travelers Game" allowfullscreen></iframe>
         </div>
       </div>
-      <!-- Punk banner con 4 foto e testo esplicativo (rimosso temporaneamente dalla griglia per non sballare il layout) -->
-      <div class="card" id="download">
+    </section>
+
+    <!-- SCREENSHOTS: griglia espandibile fino a 8 immagini -->
+    <div class="card" style="margin-top:18px" aria-label="Screenshot del gioco">
+      <h3>Screenshots</h3>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px; margin-top:10px">
+        <img class="shot" src="drive.PNG" alt="Screenshot 1 — Travelers Game">
+        <img class="shot" src="CAMION.png" alt="Screenshot 2 — Travelers Game">
+        <img class="shot" src="RAVEPARTY.png" alt="Screenshot 3 — Travelers Game">
+        <img class="shot" src="openworld2.PNG" alt="Screenshot 4 — Travelers Game">
+      </div>
+    </div>
+
+    <!-- DOWNLOAD / GIOCA -->
+    <section class="grid" id="download" style="margin-top:18px">
+      <div class="card">
     <h3>Scarica / Gioca</h3>
     <ul>
       <li>
@@ -674,6 +686,8 @@ body::before {
 
   <footer>
     <small class="mono">© <span id="year"></span> TRAVELERS_GAME — Open Source. Nessuna pubblicità, nessuna microtransazione.</small>
+    <br>
+    <small class="mono"><a href="https://www.termsfeed.com/live/05bdc832-6ec5-4fd4-aea3-7849a9ba0442" target="_blank" rel="noopener">Privacy Policy</a></small>
   </footer>
 
   <script>

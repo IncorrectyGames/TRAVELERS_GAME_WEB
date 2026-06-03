@@ -322,15 +322,20 @@ body::before {
     </div>
 
     <section class="grid" aria-label="Game media">
-      <div class="card">
+      <div class="card" style="grid-column:1/-1">
         <h3>Trailer</h3>
-        <div class="video">
-          <iframe src="https://www.youtube.com/watch?v=2WV8SBn4M_I" allowfullscreen></iframe>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:18px">
+          <div class="video">
+            <iframe src="https://www.youtube.com/embed/o3NZC8gyV7k" title="Trailer 1 — Travelers Game" allowfullscreen></iframe>
+          </div>
+          <div class="video">
+            <iframe src="https://www.youtube.com/embed/_oEJ60dyPTA" title="Trailer 2 — Travelers Game" allowfullscreen></iframe>
+          </div>
         </div>
       </div>
-      <div class="card">
+      <div class="card" style="grid-column:1/-1">
         <h3>Screenshots</h3>
-        <div class="grid">
+        <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px; margin-top:10px">
           <img class="shot" src="drive.PNG" alt="Travelers Game screenshot 1">
           <img class="shot" src="CAMION.png" alt="Travelers Game screenshot 2">
           <img class="shot" src="RAVEPARTY.png" alt="Travelers Game screenshot 3">
@@ -562,6 +567,8 @@ body::before {
 
   <footer>
     <small class="mono">© <span id="year"></span> TRAVELERS_GAME — Open Source. No ads, no microtransactions.</small>
+    <br>
+    <small class="mono"><a href="https://www.termsfeed.com/live/05bdc832-6ec5-4fd4-aea3-7849a9ba0442" target="_blank" rel="noopener">Privacy Policy</a></small>
   </footer>
 
   <script>
