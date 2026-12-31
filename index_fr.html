@@ -246,6 +246,26 @@ body::before {
     .android-placeholder img{ width:100%; height:100%; object-fit:contain; display:block }
     @media (max-width:900px){ .android-placeholder{ width:200px; height:150px; right:12px; bottom:12px } .android-banner .punk-banner{ padding-bottom:100px } }
     @media (max-width:520px){ .android-banner{ min-height:360px } .android-placeholder{ width:140px; height:105px; right:8px; bottom:8px } .android-banner .punk-banner{ padding-bottom:80px } }
+  
+    /* ---- DOWNLOAD BUTTONS ---- */
+    #download{scroll-margin-top:24px}
+    .dl-wrap{display:grid; grid-template-columns: 1.3fr 1fr; gap:18px; align-items:stretch; margin-top:12px}
+    .dl-notes{display:flex; flex-direction:column; gap:12px}
+    .dl-note{padding:12px 14px; border:1px dashed var(--hot); font-size:.9em; background:rgba(255,59,59,.04)}
+    .dl-note.credits{border-color:var(--acid); background:rgba(143,255,0,.04)}
+    .dl-note strong{display:block; margin-bottom:4px; text-transform:uppercase; letter-spacing:.05em}
+    .dl-note span{color:var(--muted)}
+    .dl-buttons{display:flex; flex-direction:column; gap:16px; justify-content:center}
+    .dl-btn{display:flex; align-items:center; gap:14px; text-decoration:none; color:#000; border:3px solid #000;
+      padding:18px 20px; font-weight:900; text-transform:uppercase; letter-spacing:.06em; font-size:clamp(18px,2.4vw,24px);
+      box-shadow:8px 8px 0 #000; transition: transform .08s ease, box-shadow .08s ease}
+    .dl-btn:hover{transform:translate(-3px,-3px); box-shadow:12px 12px 0 #000}
+    .dl-btn:active{transform:translate(4px,4px); box-shadow:3px 3px 0 #000}
+    .dl-btn svg{width:42px; height:42px; flex:none}
+    .dl-btn small{display:block; font-size:12px; font-weight:700; letter-spacing:.03em; text-transform:none; opacity:.8; margin-top:4px}
+    .dl-btn.win{background:var(--wire)}
+    .dl-btn.and{background:var(--acid)}
+    @media (max-width:760px){ .dl-wrap{grid-template-columns:1fr} .dl-buttons{order:-1} }
   </style>
 </head>
 <body>
@@ -385,25 +405,17 @@ body::before {
           <img class="shot" src="SCREENSHOT 4.png" alt="Capture d'écran 4 de Travelers Game">
         </div>
       </div>
-      <div class="card" id="download">
+      <div class="card">
     <h3>Télécharger / Jouer</h3>
-    <ul>
-      <li>
-        <a href="https://github.com/IncorrectyGames/travelers_the_game/releases/latest/download/TravelersGame-Windows.rar" rel="noopener"><strong>TRAVELERS GAME — WINDOWS</strong></a>
-        <span style="color:var(--muted); font-size:.85em"> — fichier .rar (~800 Mo) — à ouvrir avec WinRAR ou 7-Zip — nouvelle version, Godot Engine 4</span>
-      </li>
-      <li id="android-download">
-        <a href="https://github.com/IncorrectyGames/travelers_the_game/releases/latest/download/TravelersGame-Android.apk" rel="noopener"><strong>TRAVELERS GAME — ANDROID</strong></a>
-        <span style="color:var(--muted); font-size:.85em"> — fichier .apk (~800 Mo)</span>
-      </li>
-    </ul>
-    <div style="margin-top:16px; padding:10px 14px; border:1px dashed var(--hot, #ff2bd6); font-size:.85em">
-      <strong>⚠ Désolé pour les bugs</strong><br>
-      <span style="color:var(--muted)">Le jeu est développé par une seule personne : vous pourriez rencontrer des bugs, des plantages ou des parties inachevées. Toutes mes excuses par avance ! Si vous trouvez un problème, signalez-le — chaque retour aide à améliorer le jeu.</span>
-    </div>
-    <div style="margin-top:12px; padding:10px 14px; border:1px dashed var(--acid, #8fff00); font-size:.85em">
-      <strong>✎ Désolé pour les crédits</strong><br>
-      <span style="color:var(--muted)">Ce jeu a été publié uniquement pour le plaisir, sans aucun but lucratif. Les crédits ne sont pas encore complets : toutes mes excuses aux personnes et artistes impliqués — en temps voulu, tout le monde sera cité.</span>
+    <div class="dl-wrap" id="download">
+      <div class="dl-buttons">
+        <a class="dl-btn win" href="https://github.com/IncorrectyGames/travelers_the_game/releases/latest/download/TravelersGame-Windows.rar" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 4.5 10 3.4v7.8H2zM11 3.3 22 1.8v9.4H11zM2 12.2h8V20l-8-1.1zM11 12.2h11v9.4L11 20.1z"/></svg><span>Download Windows<small>fichier .rar (~670 Mo) — à ouvrir avec WinRAR ou 7-Zip</small></span></a>
+        <a class="dl-btn and" href="https://github.com/IncorrectyGames/travelers_the_game/releases/latest/download/TravelersGame-Andorid.apk" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.2 3.1 8.5 5.4A8 8 0 0 1 12 4.6a8 8 0 0 1 3.5.8l1.3-2.3.9.5-1.3 2.3A7 7 0 0 1 19.5 11h-15a7 7 0 0 1 3.1-5.1L6.3 3.6zM9 8a1 1 0 1 0 0 2 1 1 0 0 0 0-2m6 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2M4.5 12h15v7a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2z"/></svg><span>Download Android<small>fichier .apk (~860 Mo)</small></span></a>
+      </div>
+      <div class="dl-notes">
+        <div class="dl-note"><strong>⚠ Désolé pour les bugs</strong><span>Le jeu est développé par une seule personne : vous pourriez rencontrer des bugs, des plantages ou des parties inachevées. Toutes mes excuses par avance ! Si vous trouvez un problème, signalez-le — chaque retour aide à améliorer le jeu.</span></div>
+        <div class="dl-note credits"><strong>✎ Désolé pour les crédits</strong><span>Ce jeu a été publié uniquement pour le plaisir, sans aucun but lucratif. Les crédits ne sont pas encore complets : toutes mes excuses aux personnes et artistes impliqués — en temps voulu, tout le monde sera cité.</span></div>
+      </div>
     </div>
   <h3>Pour les développeurs</h3>
          <ul>
@@ -412,26 +424,6 @@ body::before {
       </div>
     </section>
 
-    <div class="punk-wrapper">
-      <div class="card android-banner">
-        <div class="punk-banner">
-          <div class="headline">🎉 Version Android — MAINTENANT DISPONIBLE !</div>
-          <div class="photos" aria-hidden="false">
-            <img class="punk-thumb" src="ANDROID 1.PNG" alt="screenshot android 1">
-            <img class="punk-thumb" src="ANDROID 2.PNG" alt="screenshot android 2">
-            <img class="punk-thumb" src="ANDROID 3.PNG" alt="screenshot android 3">
-            <img class="punk-thumb" src="ANDORID 4.PNG" alt="screenshot android 4">
-          </div>
-          <p>TRAVELERS GAME pour Android est enfin disponible ! Merci à tous pour votre patience et vos demandes — vous nous avez poussés à en faire une réalité. Téléchargez-la ci-dessous et bon voyage.</p>
-          <div style="margin-top:12px">
-            <a class="btn" href="#download" style="margin-right:8px">Télécharger pour Android</a>
-          </div>
-          <div class="android-placeholder" aria-hidden="false">
-            <img src="PunkAndroid.png" alt="Punk Android" />
-          </div>
-        </div>
-      </div>
-    </div>
 
     <section id="about" class="grid" style="margin-top:24px">
       <article class="card">
